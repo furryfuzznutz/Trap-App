@@ -1,0 +1,92 @@
+/* Phones. Everything here is off on wider screens. */
+.tabbar,.swipe{display:none}
+@media (max-width:700px){
+body{font-size:15px;-webkit-text-size-adjust:100%;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+a,button,summary,.fact{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* Short header. The menu moves to the thumb. */
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+header h1{font-size:30px}
+header p{margin:2px 0 0;font-size:12px}
+#nav{display:none}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border:0;border-radius:12px;background:none;color:var(--soft);font:700 14px var(--display);text-transform:uppercase;text-decoration:none;cursor:pointer;padding:0}
+.tabbar span{font-size:21px;line-height:1.2}
+.tabbar [aria-current]{background:var(--mid);color:var(--ink)}
+
+/* Full menu, slides up from the bottom. */
+dialog.menu{margin:auto 0 0;width:100%;max-width:100%;max-height:82vh;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom))}
+.menu form{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--panel);padding:4px 0}
+.menu h3{font:700 13px var(--body);color:var(--soft);margin:16px 0 6px}
+.menu .pages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu a{display:flex;align-items:center;min-height:46px;padding:6px 12px;border-radius:12px;background:var(--mid);color:var(--ink);text-decoration:none;font:700 18px var(--display);text-transform:uppercase}
+.menu a[aria-current]{background:var(--ink);color:var(--panel)}
+
+main{padding:12px 10px 28px;gap:12px}
+section,.story{padding:14px;border-radius:14px}
+h2{font-size:23px}
+
+/* Nothing hides off the side: tabs and filters wrap. */
+.chips{flex-wrap:wrap;overflow:visible;gap:8px;padding:0}
+.chips button{min-height:40px;padding:6px 14px;font-size:14px}
+.chips:has([data-go]){flex-wrap:wrap;gap:0 18px;margin-top:-4px}
+.chips:has([data-go]) button{min-height:42px;padding:4px 0;font-size:18px}
+.btn{min-height:44px;padding:8px 18px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters label{min-width:0}
+select,input{width:100%;min-width:0;min-height:44px;font-size:16px} /* 16px stops iPhones zooming in */
+summary{min-height:36px;display:list-item;align-content:center}
+.award summary{padding:10px 0 2px}
+
+/* Strips become grids so everyone is on screen. */
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;overflow:visible;padding:0}
+.champ{padding:10px 4px;min-width:0}
+.champ b{font-size:16px}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;padding:0}
+.faces a{min-width:0}
+.stories.small{grid-template-columns:1fr 1fr;gap:8px}
+.stories.small .story{padding:12px}
+.stories.small h3{font-size:19px}
+.lead{gap:12px;flex-wrap:nowrap;align-items:flex-start;flex-direction:column}
+.lead .face.lg{width:72px;height:72px;font-size:34px}
+.lead>div{flex:none;width:100%}
+.team .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}
+.stats{gap:10px 22px}
+.stats div b{font-size:28px}
+
+/* Tables: tighter first. */
+th,td{padding:10px 5px}
+td{font-size:14px}
+table .face{width:20px;height:20px;font-size:11px;margin-right:5px}
+td.wrapcell{min-width:130px}
+
+/* Grids of managers against managers keep scrolling, with the names pinned. */
+.pinned td:first-child,.pinned th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line);max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.scroll{overscroll-behavior-x:contain}
+.swipe{display:block;margin:0 0 6px;font-size:12px;font-weight:600;color:var(--soft)}
+
+/* Any other table too wide for the screen turns into a list. */
+.stack table,.stack tbody{display:block;width:100%}
+.stack thead{display:none}
+.sorter{display:flex;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sorter select{flex:1;font-weight:600}
+.sorter .btn{min-width:48px;border-radius:8px}
+.stack tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.stack tbody tr:last-child{border-bottom:0}
+.stack tbody td{display:block;order:1;padding:0;border:0;text-align:left;white-space:normal;min-width:0;max-width:100%}
+.stack tbody td[data-label]::before{content:attr(data-label) " ";color:var(--soft);font-size:12px;font-weight:400}
+.stack tbody td.lead-cell{order:-1;flex:1 1 calc(100% - 50px);font-size:16px;font-weight:600}
+.stack tbody td.rank-cell{order:-2;flex:0 0 26px;color:var(--soft);font:800 20px var(--display)}
+.stack tbody td.rank-cell::before,.stack tbody td.lead-cell::before{content:none}
+.stack tbody td.wrapcell{flex:1 1 100%}
+
+.math td{padding:8px}
+.index li{gap:8px}
+.index summary{min-height:38px}
+.deals{grid-template-columns:minmax(0,1fr)}
+
+/* Box score takes the whole screen, close button always in reach. */
+#box{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:14px 14px 0}
+#box>p{position:sticky;bottom:0;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--panel)}
+#box>p .btn{width:100%}
+}
